@@ -1,0 +1,67 @@
+{
+  "bug": "drop-tombstones",
+  "scenarios": 20000,
+  "scenarios_by_kind": {
+    "bitrot": 3027,
+    "crash": 16973
+  },
+  "power_cuts": 52919,
+  "power_cuts_mid_operation": 46148,
+  "power_cuts_during_recovery": 7057,
+  "recoveries_checked": 52919,
+  "acknowledged_writes": 1628105,
+  "violations": 4066,
+  "first_violations": [
+    {
+      "seed": 2,
+      "kind": "crash",
+      "violation": "wrong range scan while running over ['key0024', 'key0036')"
+    },
+    {
+      "seed": 6,
+      "kind": "crash",
+      "violation": "deleted key came back: 'key0034' was deleted but now holds 's6-op54-xxxxxxx'"
+    },
+    {
+      "seed": 7,
+      "kind": "crash",
+      "violation": "wrong range scan while running over ['key0011', 'key0073')"
+    },
+    {
+      "seed": 15,
+      "kind": "crash",
+      "violation": "deleted key came back: 'key0099' was deleted but now holds 's15-op60-xxxxxxxxxxxxxxxxxxxxxxxxxxxx...'"
+    },
+    {
+      "seed": 42,
+      "kind": "crash",
+      "violation": "deleted key came back: 'key0012' was deleted but now holds 's42-op42-xxxxxxxxxxxxxxxxxxxxxxxxxxxx...'"
+    },
+    {
+      "seed": 43,
+      "kind": "crash",
+      "violation": "deleted key came back: 'key0004' was deleted but now holds 's43-op101-xxxxxxxxxxxxxxxxxxxxxxxxxxx...'"
+    },
+    {
+      "seed": 49,
+      "kind": "crash",
+      "violation": "deleted key came back: 'key0132' was deleted but now holds 's49-op17-xxxxxxxxxxxxxxxxxxxxxxxxxxxx...'"
+    },
+    {
+      "seed": 50,
+      "kind": "crash",
+      "violation": "wrong range scan while running over ['key0097', 'key0135')"
+    },
+    {
+      "seed": 51,
+      "kind": "crash",
+      "violation": "wrong range scan while running over ['key0076', 'key0115')"
+    },
+    {
+      "seed": 58,
+      "kind": "crash",
+      "violation": "wrong range scan while running over ['key0001', 'key0012')"
+    }
+  ],
+  "seconds": 111.79
+}

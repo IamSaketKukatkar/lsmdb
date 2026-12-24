@@ -1,0 +1,31 @@
+lsmdb 0.1.0 benchmark, 2026-12-24
+machine: macOS-26.6-arm64-arm-64bit, arm, 10 CPUs, CPython 3.12.16, load average 19.29
+entries: 200,000  key: 16 B  value: 100 B  memtable: 4096 KiB  durability call: F_FULLFSYNC
+
+workload            ops   seconds    ops/sec    us/op  cpu us/op
+fillseq         200,000     4.136     48,353    20.68      14.76
+fillrandom      200,000     6.223     32,139    31.11      21.15
+overwrite       200,000     7.964     25,114    39.82      29.38
+fillsync            300     1.194        251  3981.06     133.29
+readrandom      200,000     6.485     30,838    32.43      26.33
+readmissing     200,000     1.709    117,011     8.55       7.72
+readseq         200,000     0.332    602,112     1.66       1.55
+
+write amplification (bytes written to disk / bytes of keys+values given)
+  fillseq       2.25  (tables only 1.02; 5 tables moved down without rewriting)
+  fillrandom    2.84  (tables only 1.60)
+  fillrandom + overwrite  3.75  (tables only 2.51)
+space amplification after overwrite: 1.92; after full compaction: 1.14 (compaction took 1.7 s)
+tree after overwrite: L0: 3 files 10.2 MB, L1: 4 files 8.5 MB, L2: 13 files 25.7 MB
+reopen (recovery): 78.5 ms to replay 16,360 log records
+
+Bloom filter inside the engine (readmissing): 6,644 false positives in 799,938 filter checks = 0.831%; tables read per missing get: 0.0332
+tables read per successful get: 0.912
+
+Bloom filter stand-alone: measured vs (1 - e^(-kn/m))^k
+  bits/key   k   measured     theory  false negatives
+         6   4     5.675%     5.606%                0
+         8   6     2.159%     2.158%                0
+        10   7     0.813%     0.819%                0
+        12   8     0.323%     0.314%                0
+        16  11     0.042%     0.046%                0

@@ -1,0 +1,257 @@
+{
+  "lsmdb_version": "0.1.0",
+  "date": "2026-12-24",
+  "machine": {
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "processor": "arm",
+    "cpus": 10,
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "load_average_1m": 19.29
+  },
+  "config": {
+    "entries": 200000,
+    "key_bytes": 16,
+    "value_bytes": 100,
+    "memtable_bytes": 4194304,
+    "block_size": 4096,
+    "bloom_bits_per_key": 10,
+    "target_file_bytes": 2097152,
+    "level1_bytes": 10485760,
+    "level_multiplier": 10,
+    "l0_compaction_trigger": 4,
+    "fsync": "F_FULLFSYNC"
+  },
+  "workloads": {
+    "fillseq": {
+      "ops": 200000,
+      "seconds": 4.136,
+      "ops_per_second": 48353,
+      "micros_per_op": 20.68,
+      "cpu_seconds": 2.951,
+      "cpu_micros_per_op": 14.76,
+      "write_amplification": {
+        "total": 2.254,
+        "tables_only": 1.021
+      },
+      "trivial_moves": 5,
+      "levels": [
+        {
+          "level": 0,
+          "files": 3,
+          "bytes": 10152309,
+          "entries": 76728
+        },
+        {
+          "level": 1,
+          "files": 3,
+          "bytes": 10152309,
+          "entries": 76728
+        },
+        {
+          "level": 2,
+          "files": 1,
+          "bytes": 3384103,
+          "entries": 25576
+        }
+      ]
+    },
+    "fillrandom": {
+      "ops": 200000,
+      "seconds": 6.223,
+      "ops_per_second": 32139,
+      "micros_per_op": 31.11,
+      "cpu_seconds": 4.23,
+      "cpu_micros_per_op": 21.15,
+      "write_amplification": {
+        "total": 2.837,
+        "tables_only": 1.605
+      },
+      "counters": {
+        "user_bytes": 23200000,
+        "wal_bytes": 28600000,
+        "flush_bytes": 23688721,
+        "compaction_bytes_read": 13536412,
+        "compaction_bytes_written": 13536576,
+        "puts": 200000,
+        "deletes": 0,
+        "flushes": 7,
+        "compactions": 1,
+        "trivial_moves": 2
+      },
+      "levels": [
+        {
+          "level": 0,
+          "files": 3,
+          "bytes": 10152309,
+          "entries": 76728
+        },
+        {
+          "level": 1,
+          "files": 5,
+          "bytes": 9271484,
+          "entries": 70070
+        },
+        {
+          "level": 2,
+          "files": 2,
+          "bytes": 4265092,
+          "entries": 32234
+        }
+      ]
+    },
+    "readrandom": {
+      "ops": 200000,
+      "seconds": 6.485,
+      "ops_per_second": 30838,
+      "micros_per_op": 32.43,
+      "cpu_seconds": 5.266,
+      "cpu_micros_per_op": 26.33,
+      "found": 200000,
+      "tables_read_per_get": 0.912
+    },
+    "readmissing": {
+      "ops": 200000,
+      "seconds": 1.709,
+      "ops_per_second": 117011,
+      "micros_per_op": 8.55,
+      "cpu_seconds": 1.543,
+      "cpu_micros_per_op": 7.72,
+      "bloom_checks": 799938,
+      "bloom_false_positives": 6644,
+      "measured_fpr": 0.008305643687385773,
+      "tables_read_per_get": 0.0332
+    },
+    "readseq": {
+      "ops": 200000,
+      "seconds": 0.332,
+      "ops_per_second": 602112,
+      "micros_per_op": 1.66,
+      "cpu_seconds": 0.31,
+      "cpu_micros_per_op": 1.55
+    },
+    "overwrite": {
+      "ops": 200000,
+      "seconds": 7.964,
+      "ops_per_second": 25114,
+      "micros_per_op": 39.82,
+      "cpu_seconds": 5.876,
+      "cpu_micros_per_op": 29.38,
+      "levels": [
+        {
+          "level": 0,
+          "files": 3,
+          "bytes": 10152309,
+          "entries": 76728
+        },
+        {
+          "level": 1,
+          "files": 4,
+          "bytes": 8530184,
+          "entries": 64468
+        },
+        {
+          "level": 2,
+          "files": 13,
+          "bytes": 25749659,
+          "entries": 194606
+        }
+      ],
+      "counters_cumulative": {
+        "user_bytes": 46400000,
+        "wal_bytes": 57200000,
+        "flush_bytes": 50700004,
+        "compaction_bytes_read": 72116806,
+        "compaction_bytes_written": 65848954,
+        "puts": 400000,
+        "deletes": 0,
+        "flushes": 15,
+        "compactions": 6,
+        "trivial_moves": 10
+      },
+      "write_amplification_cumulative": {
+        "total": 3.745,
+        "tables_only": 2.512
+      },
+      "space_amplification": 1.915
+    },
+    "reopen": {
+      "seconds": 0.0785,
+      "wal_records_replayed": 16360
+    },
+    "compact": {
+      "seconds": 1.66,
+      "table_bytes_before": 44432152,
+      "table_bytes_after": 26463368,
+      "space_amplification_after": 1.141,
+      "levels": [
+        {
+          "level": 2,
+          "files": 13,
+          "bytes": 26463368,
+          "entries": 200000
+        }
+      ]
+    },
+    "fillsync": {
+      "ops": 300,
+      "seconds": 1.194,
+      "ops_per_second": 251,
+      "micros_per_op": 3981.06,
+      "cpu_seconds": 0.04,
+      "cpu_micros_per_op": 133.29
+    }
+  },
+  "bloom": [
+    {
+      "bits_per_key": 6,
+      "k": 4,
+      "keys": 100000,
+      "probes": 200000,
+      "false_positives": 11350,
+      "measured_fpr": 0.05675,
+      "theoretical_fpr": 0.056056670840343284,
+      "false_negatives": 0
+    },
+    {
+      "bits_per_key": 8,
+      "k": 6,
+      "keys": 100000,
+      "probes": 200000,
+      "false_positives": 4318,
+      "measured_fpr": 0.02159,
+      "theoretical_fpr": 0.021577141463219263,
+      "false_negatives": 0
+    },
+    {
+      "bits_per_key": 10,
+      "k": 7,
+      "keys": 100000,
+      "probes": 200000,
+      "false_positives": 1626,
+      "measured_fpr": 0.00813,
+      "theoretical_fpr": 0.008193722065862417,
+      "false_negatives": 0
+    },
+    {
+      "bits_per_key": 12,
+      "k": 8,
+      "keys": 100000,
+      "probes": 200000,
+      "false_positives": 645,
+      "measured_fpr": 0.003225,
+      "theoretical_fpr": 0.003142350345702593,
+      "false_negatives": 0
+    },
+    {
+      "bits_per_key": 16,
+      "k": 11,
+      "keys": 100000,
+      "probes": 200000,
+      "false_positives": 85,
+      "measured_fpr": 0.000425,
+      "theoretical_fpr": 0.0004587107308146284,
+      "false_negatives": 0
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "bug": "drop-tombstones",
+  "sequences": 200,
+  "operations": 221449,
+  "answers_compared": 67685,
+  "mismatches": 200,
+  "first_mismatches": [
+    {
+      "seed": 0,
+      "mismatch": "op 531: scan(b'0232', None, limit=35): engine returned [(b'0255', b'v323-zzzzzzzzzzzzzzzzzzzzzz'), (b'0268', b'v142-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0269', b'b107-wwwwwwwwwwww'), (b'0278', b'b231-wwwwwwwwwwwwwwwwww'), (b'0280', b'b529-wwwwwwwwwwwwwww, model says [(b'0255', b'v323-zzzzzzzzzzzzzzzzzzzzzz'), (b'0268', b'v142-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0269', b'b107-wwwwwwwwwwww'), (b'0278', b'b231-wwwwwwwwwwwwwwwwww'), (b'0280', b'b529-wwwwwwwwwwwwwww"
+    },
+    {
+      "seed": 1,
+      "mismatch": "op 5503: get(b'0002'): engine returned b'v5318-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', model says None"
+    },
+    {
+      "seed": 2,
+      "mismatch": "op 708: scan(b'0617', b'2571', limit=None): engine returned [(b'0618', b'v314-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0639', b'v103-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0643', b'b531-wwwwwwwwwwwwwwwwwwwwww'), (b'0645', b'b424-wwwwwwwwwwwwwwwwwwwwwww, model says [(b'0618', b'v314-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0639', b'v103-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0643', b'b531-wwwwwwwwwwwwwwwwwwwwww'), (b'0645', b'b424-wwwwwwwwwwwwwwwwwwwwwww"
+    },
+    {
+      "seed": 3,
+      "mismatch": "op 499: scan(None, b'0000047', limit=None) at snapshot 399: engine returned [(b'0000000', b'v354-zzzzzzzz'), (b'0000002', b'v466-zzz'), (b'0000003', b'b471-wwwwwwwwwwwwwwwwwwwwwww'), (b'0000005', b'v244-zzzzzzz'), (b'0000007', b'v329-zzzzzzzzzz'), (b'0000008', b'b297-www'), (, model says [(b'0000000', b'v354-zzzzzzzz'), (b'0000002', b'v466-zzz'), (b'0000003', b'b471-wwwwwwwwwwwwwwwwwwwwwww'), (b'0000007', b'v329-zzzzzzzzzz'), (b'0000008', b'b297-www'), (b'0000011', b'v205-zzzzzzzzzzzz"
+    },
+    {
+      "seed": 4,
+      "mismatch": "op 624: scan(b'0000053', b'0000277', limit=None): engine returned [(b'0000053', b'v538-zzzzzzzzzzz'), (b'0000054', b'b141-wwwwwwwwwwwwwwwwwwwwww'), (b'0000055', b'v554-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0000057', b'v326-zzzzzzzzzzzzzzzzzzzzz, model says [(b'0000053', b'v538-zzzzzzzzzzz'), (b'0000054', b'b141-wwwwwwwwwwwwwwwwwwwwww'), (b'0000055', b'v554-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0000057', b'v326-zzzzzzzzzzzzzzzzzzzzz"
+    },
+    {
+      "seed": 5,
+      "mismatch": "op 1353: get(b'0000009'): engine returned b'v964-zzzzzzzzzzzzzzzz', model says None"
+    },
+    {
+      "seed": 6,
+      "mismatch": "op 474: scan(b'0000769', b'0002760', limit=None): engine returned [(b'0000779', b'b218-wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww'), (b'0000789', b'v44-zzzzzzzzz'), (b'0000790', b'b5-wwwwwwwwwwwwwwww'), (b'0000816', b'v219-zzzzzzzzzzzz'), (b'0000825', b'v257-zzzzzzzzzzzzzz, model says [(b'0000779', b'b218-wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww'), (b'0000789', b'v44-zzzzzzzzz'), (b'0000790', b'b5-wwwwwwwwwwwwwwww'), (b'0000816', b'v219-zzzzzzzzzzzz'), (b'0000825', b'v257-zzzzzzzzzzzzzz"
+    },
+    {
+      "seed": 7,
+      "mismatch": "op 328: scan(None, b'0957', limit=45): engine returned [(b'0016', b'v101-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0068', b'v145-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0074', b'v154-zzzzzzzzzzzzzzzz'), (b'0075', b'v155-zzzzzzzzzzzzzz, model says [(b'0016', b'v101-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0068', b'v145-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0074', b'v154-zzzzzzzzzzzzzzzz'), (b'0075', b'v155-zzzzzzzzzzzzzz"
+    },
+    {
+      "seed": 8,
+      "mismatch": "op 429: get(b'0004'): engine returned b'v343-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', model says None"
+    },
+    {
+      "seed": 9,
+      "mismatch": "op 655: scan(b'0001009', None, limit=None): engine returned [(b'0001012', b'b147-wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww'), (b'0001029', b'v368-zzzzzzzzzzzzzzzzzzzz'), (b'0001037', b'v100-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0001050', b'v98-zzzzzzzzzzzzzzzz, model says [(b'0001012', b'b147-wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww'), (b'0001029', b'v368-zzzzzzzzzzzzzzzzzzzz'), (b'0001037', b'v100-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'), (b'0001050', b'v98-zzzzzzzzzzzzzzzz"
+    }
+  ],
+  "seconds": 4.37
+}

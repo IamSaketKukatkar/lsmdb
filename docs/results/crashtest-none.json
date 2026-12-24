@@ -1,0 +1,16 @@
+{
+  "bug": null,
+  "scenarios": 20000,
+  "scenarios_by_kind": {
+    "bitrot": 3027,
+    "crash": 16973
+  },
+  "power_cuts": 59550,
+  "power_cuts_mid_operation": 51660,
+  "power_cuts_during_recovery": 8126,
+  "recoveries_checked": 59550,
+  "acknowledged_writes": 1782423,
+  "violations": 0,
+  "first_violations": [],
+  "seconds": 119.61
+}

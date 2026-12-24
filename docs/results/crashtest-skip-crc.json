@@ -1,0 +1,67 @@
+{
+  "bug": "skip-crc",
+  "scenarios": 20000,
+  "scenarios_by_kind": {
+    "bitrot": 3027,
+    "crash": 16973
+  },
+  "power_cuts": 58854,
+  "power_cuts_mid_operation": 51072,
+  "power_cuts_during_recovery": 8045,
+  "recoveries_checked": 58854,
+  "acknowledged_writes": 1765205,
+  "violations": 2224,
+  "first_violations": [
+    {
+      "seed": 5,
+      "kind": "bitrot",
+      "violation": "verify did not notice a flipped bit at byte 243 of 000008.sst"
+    },
+    {
+      "seed": 8,
+      "kind": "crash",
+      "violation": "phantom value: 'key0005' holds 's8-op113-xxxxxxxxxxxxxxxxxxx\\\\xf8xxxxx...', which was never written"
+    },
+    {
+      "seed": 11,
+      "kind": "bitrot",
+      "violation": "after a flipped bit in 000001.log, the recovered data is not a prefix of what was written (damaged records were applied)"
+    },
+    {
+      "seed": 19,
+      "kind": "bitrot",
+      "violation": "after a flipped bit in 000001.log, the recovered data is not a prefix of what was written (damaged records were applied)"
+    },
+    {
+      "seed": 24,
+      "kind": "crash",
+      "violation": "phantom value: 'key0008' holds 's24-op4-pxxxxxxxxxxxxxxxxxxxxxxxxxxxx...', which was never written"
+    },
+    {
+      "seed": 32,
+      "kind": "bitrot",
+      "violation": "after a flipped bit in 000001.log, the recovered data is not a prefix of what was written (damaged records were applied)"
+    },
+    {
+      "seed": 52,
+      "kind": "bitrot",
+      "violation": "verify did not notice a flipped bit at byte 1139 of 000029.sst"
+    },
+    {
+      "seed": 60,
+      "kind": "bitrot",
+      "violation": "verify did not notice a flipped bit at byte 88 of 000049.sst"
+    },
+    {
+      "seed": 71,
+      "kind": "bitrot",
+      "violation": "verify did not notice a flipped bit at byte 269 of 000039.sst"
+    },
+    {
+      "seed": 74,
+      "kind": "bitrot",
+      "violation": "verify did not notice a flipped bit at byte 231 of 000014.sst"
+    }
+  ],
+  "seconds": 130.47
+}

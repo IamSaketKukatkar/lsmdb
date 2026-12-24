@@ -1,0 +1,67 @@
+{
+  "bug": "skip-sst-fsync",
+  "scenarios": 20000,
+  "scenarios_by_kind": {
+    "bitrot": 3027,
+    "crash": 16973
+  },
+  "power_cuts": 27931,
+  "power_cuts_mid_operation": 23766,
+  "power_cuts_during_recovery": 1080,
+  "recoveries_checked": 12502,
+  "acknowledged_writes": 1105410,
+  "violations": 15692,
+  "first_violations": [
+    {
+      "seed": 0,
+      "kind": "crash",
+      "violation": "database did not reopen after a crash: 000091.sst: file is 310 bytes but the MANIFEST recorded 657 (truncated or overwritten)"
+    },
+    {
+      "seed": 1,
+      "kind": "crash",
+      "violation": "database did not reopen after a crash: 000128.sst: file is 0 bytes but the MANIFEST recorded 326 (truncated or overwritten)"
+    },
+    {
+      "seed": 2,
+      "kind": "crash",
+      "violation": "verify reports damage after a crash: 000147.sst: is 134 bytes but the MANIFEST recorded 197"
+    },
+    {
+      "seed": 3,
+      "kind": "crash",
+      "violation": "database did not reopen after a crash: 000096.sst: file is 202 bytes but the MANIFEST recorded 490 (truncated or overwritten)"
+    },
+    {
+      "seed": 4,
+      "kind": "crash",
+      "violation": "verify reports damage after a crash: 000003.sst: is 245 bytes but the MANIFEST recorded 308"
+    },
+    {
+      "seed": 6,
+      "kind": "crash",
+      "violation": "database did not reopen after a crash: 000022.sst: file is 0 bytes but the MANIFEST recorded 273 (truncated or overwritten)"
+    },
+    {
+      "seed": 7,
+      "kind": "crash",
+      "violation": "database did not reopen after a crash: 000003.sst: file is 0 bytes but the MANIFEST recorded 723 (truncated or overwritten)"
+    },
+    {
+      "seed": 8,
+      "kind": "crash",
+      "violation": "verify reports damage after a crash: 000003.sst: is 43 bytes but the MANIFEST recorded 263"
+    },
+    {
+      "seed": 9,
+      "kind": "crash",
+      "violation": "database did not reopen after a crash: 000013.sst: file is 1 bytes but the MANIFEST recorded 137 (truncated or overwritten)"
+    },
+    {
+      "seed": 10,
+      "kind": "crash",
+      "violation": "database did not reopen after a crash: 000005.sst: file is 0 bytes but the MANIFEST recorded 1075 (truncated or overwritten)"
+    }
+  ],
+  "seconds": 60.48
+}

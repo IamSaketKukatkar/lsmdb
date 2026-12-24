@@ -1,0 +1,67 @@
+{
+  "bug": "skip-wal-fsync",
+  "scenarios": 20000,
+  "scenarios_by_kind": {
+    "bitrot": 3027,
+    "crash": 16973
+  },
+  "power_cuts": 30924,
+  "power_cuts_mid_operation": 26371,
+  "power_cuts_during_recovery": 3183,
+  "recoveries_checked": 30083,
+  "acknowledged_writes": 1185906,
+  "violations": 14450,
+  "first_violations": [
+    {
+      "seed": 1,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0000' should be 's1-op1-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...', found nothing"
+    },
+    {
+      "seed": 2,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0080' should be 's2-op82-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx...', found older value 's2-op27-xxx'"
+    },
+    {
+      "seed": 3,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0111' should be 's3-op91-xxxxxxxxx', found older value 's3-op4-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...'"
+    },
+    {
+      "seed": 6,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0000' should be 's6-op68-xxxxxxxxxxxxxxx', found nothing"
+    },
+    {
+      "seed": 7,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0043' should be 's7-op12-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx...', found nothing"
+    },
+    {
+      "seed": 8,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0003' should be 's8-op1-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...', found nothing"
+    },
+    {
+      "seed": 9,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0002' should be 's9-op33-xxxxxxxxxxxxxxxxxx', found nothing"
+    },
+    {
+      "seed": 10,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0005' should be 's10-op3-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx...', found nothing"
+    },
+    {
+      "seed": 12,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0010' should be 's12-op1-xxxxxxx', found nothing"
+    },
+    {
+      "seed": 13,
+      "kind": "crash",
+      "violation": "acknowledged write lost: 'key0001' should be 's13-op4-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx...', found nothing"
+    }
+  ],
+  "seconds": 69.38
+}

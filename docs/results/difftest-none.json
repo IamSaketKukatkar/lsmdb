@@ -1,0 +1,9 @@
+{
+  "bug": null,
+  "sequences": 200,
+  "operations": 4000000,
+  "answers_compared": 1234959,
+  "mismatches": 0,
+  "first_mismatches": [],
+  "seconds": 319.89
+}
