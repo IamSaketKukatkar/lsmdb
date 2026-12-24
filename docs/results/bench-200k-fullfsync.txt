@@ -1,23 +1,23 @@
 lsmdb 0.1.0 benchmark, 2026-12-24
-machine: macOS-26.6-arm64-arm-64bit, arm, 10 CPUs, CPython 3.12.16, load average 19.29
+machine: macOS-26.6-arm64-arm-64bit, arm, 10 CPUs, CPython 3.12.16, load average 1.45
 entries: 200,000  key: 16 B  value: 100 B  memtable: 4096 KiB  durability call: F_FULLFSYNC
 
 workload            ops   seconds    ops/sec    us/op  cpu us/op
-fillseq         200,000     4.136     48,353    20.68      14.76
-fillrandom      200,000     6.223     32,139    31.11      21.15
-overwrite       200,000     7.964     25,114    39.82      29.38
-fillsync            300     1.194        251  3981.06     133.29
-readrandom      200,000     6.485     30,838    32.43      26.33
-readmissing     200,000     1.709    117,011     8.55       7.72
-readseq         200,000     0.332    602,112     1.66       1.55
+fillseq         200,000     1.623    123,196     8.12       7.57
+fillrandom      200,000     2.415     82,812    12.08      11.37
+overwrite       200,000     3.539     56,507    17.70      16.27
+fillsync            300     1.120        268  3732.27     117.42
+readrandom      200,000     3.046     65,660    15.23      15.23
+readmissing     200,000     0.908    220,347     4.54       4.54
+readseq         200,000     0.197  1,016,191     0.98       0.98
 
 write amplification (bytes written to disk / bytes of keys+values given)
   fillseq       2.25  (tables only 1.02; 5 tables moved down without rewriting)
   fillrandom    2.84  (tables only 1.60)
   fillrandom + overwrite  3.75  (tables only 2.51)
-space amplification after overwrite: 1.92; after full compaction: 1.14 (compaction took 1.7 s)
+space amplification after overwrite: 1.92; after full compaction: 1.14 (compaction took 0.8 s)
 tree after overwrite: L0: 3 files 10.2 MB, L1: 4 files 8.5 MB, L2: 13 files 25.7 MB
-reopen (recovery): 78.5 ms to replay 16,360 log records
+reopen (recovery): 43.9 ms to replay 16,360 log records
 
 Bloom filter inside the engine (readmissing): 6,644 false positives in 799,938 filter checks = 0.831%; tables read per missing get: 0.0332
 tables read per successful get: 0.912

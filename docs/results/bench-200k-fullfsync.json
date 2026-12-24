@@ -7,7 +7,7 @@
     "cpus": 10,
     "python": "3.12.16",
     "implementation": "CPython",
-    "load_average_1m": 19.29
+    "load_average_1m": 1.45
   },
   "config": {
     "entries": 200000,
@@ -25,11 +25,11 @@
   "workloads": {
     "fillseq": {
       "ops": 200000,
-      "seconds": 4.136,
-      "ops_per_second": 48353,
-      "micros_per_op": 20.68,
-      "cpu_seconds": 2.951,
-      "cpu_micros_per_op": 14.76,
+      "seconds": 1.623,
+      "ops_per_second": 123196,
+      "micros_per_op": 8.12,
+      "cpu_seconds": 1.513,
+      "cpu_micros_per_op": 7.57,
       "write_amplification": {
         "total": 2.254,
         "tables_only": 1.021
@@ -58,11 +58,11 @@
     },
     "fillrandom": {
       "ops": 200000,
-      "seconds": 6.223,
-      "ops_per_second": 32139,
-      "micros_per_op": 31.11,
-      "cpu_seconds": 4.23,
-      "cpu_micros_per_op": 21.15,
+      "seconds": 2.415,
+      "ops_per_second": 82812,
+      "micros_per_op": 12.08,
+      "cpu_seconds": 2.275,
+      "cpu_micros_per_op": 11.37,
       "write_amplification": {
         "total": 2.837,
         "tables_only": 1.605
@@ -102,21 +102,21 @@
     },
     "readrandom": {
       "ops": 200000,
-      "seconds": 6.485,
-      "ops_per_second": 30838,
-      "micros_per_op": 32.43,
-      "cpu_seconds": 5.266,
-      "cpu_micros_per_op": 26.33,
+      "seconds": 3.046,
+      "ops_per_second": 65660,
+      "micros_per_op": 15.23,
+      "cpu_seconds": 3.046,
+      "cpu_micros_per_op": 15.23,
       "found": 200000,
       "tables_read_per_get": 0.912
     },
     "readmissing": {
       "ops": 200000,
-      "seconds": 1.709,
-      "ops_per_second": 117011,
-      "micros_per_op": 8.55,
-      "cpu_seconds": 1.543,
-      "cpu_micros_per_op": 7.72,
+      "seconds": 0.908,
+      "ops_per_second": 220347,
+      "micros_per_op": 4.54,
+      "cpu_seconds": 0.908,
+      "cpu_micros_per_op": 4.54,
       "bloom_checks": 799938,
       "bloom_false_positives": 6644,
       "measured_fpr": 0.008305643687385773,
@@ -124,19 +124,19 @@
     },
     "readseq": {
       "ops": 200000,
-      "seconds": 0.332,
-      "ops_per_second": 602112,
-      "micros_per_op": 1.66,
-      "cpu_seconds": 0.31,
-      "cpu_micros_per_op": 1.55
+      "seconds": 0.197,
+      "ops_per_second": 1016191,
+      "micros_per_op": 0.98,
+      "cpu_seconds": 0.197,
+      "cpu_micros_per_op": 0.98
     },
     "overwrite": {
       "ops": 200000,
-      "seconds": 7.964,
-      "ops_per_second": 25114,
-      "micros_per_op": 39.82,
-      "cpu_seconds": 5.876,
-      "cpu_micros_per_op": 29.38,
+      "seconds": 3.539,
+      "ops_per_second": 56507,
+      "micros_per_op": 17.7,
+      "cpu_seconds": 3.255,
+      "cpu_micros_per_op": 16.27,
       "levels": [
         {
           "level": 0,
@@ -176,11 +176,11 @@
       "space_amplification": 1.915
     },
     "reopen": {
-      "seconds": 0.0785,
+      "seconds": 0.0439,
       "wal_records_replayed": 16360
     },
     "compact": {
-      "seconds": 1.66,
+      "seconds": 0.812,
       "table_bytes_before": 44432152,
       "table_bytes_after": 26463368,
       "space_amplification_after": 1.141,
@@ -195,11 +195,11 @@
     },
     "fillsync": {
       "ops": 300,
-      "seconds": 1.194,
-      "ops_per_second": 251,
-      "micros_per_op": 3981.06,
-      "cpu_seconds": 0.04,
-      "cpu_micros_per_op": 133.29
+      "seconds": 1.12,
+      "ops_per_second": 268,
+      "micros_per_op": 3732.27,
+      "cpu_seconds": 0.035,
+      "cpu_micros_per_op": 117.42
     }
   },
   "bloom": [

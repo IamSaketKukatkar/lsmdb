@@ -47,7 +47,7 @@ macOS 26.6, CPython 3.12.16). Raw output is in [`docs/results/`](docs/results/);
 | Differential test against a `dict` | 200 random sequences of 20,000 operations = 4,000,000 operations, 1,234,959 answers compared, **0 mismatches** |
 | Bloom filter false-positive rate | measured **0.813%** vs **0.819%** predicted by theory at 10 bits per key; 0.814% measured inside the engine over 4.5 million filter checks |
 | Write amplification | **7.0** after 1,000,000 random inserts, **8.4** after overwriting all of them once (bytes written to disk per byte of user data) |
-| Throughput | 1,000,000 entries: random writes 9,070/s, random reads 14,654/s, sequential scan 304,485 entries/s on a busy laptop (see [Performance](#performance)). This is Python: an order of magnitude or more slower on writes than LevelDB was in 2011. |
+| Throughput | 1,000,000 entries: random writes 44,792/s, random reads 40,682/s, sequential scan 981,885 entries/s on an idle laptop (see [Performance](#performance)). This is Python: 4 to 9 times slower on writes than LevelDB was in 2011. |
 
 ## Quick start
 
@@ -396,64 +396,65 @@ switched on, all 200 sequences fail, the first at operation 531.
 `lsmdb bench` copies LevelDB's `db_bench` workloads: 16-byte keys, 100-byte
 values. Measured on the real file system (APFS, internal SSD).
 
-**Honesty note on the machine.** These runs were made while the laptop was
-busy with unrelated jobs (1-minute load average 35.9 on 10 cores for the
-first table and 19.3 for the second; it is recorded in the result files). So
-each table has two time columns: `us/op` is wall-clock time, which includes
-waiting for a CPU core, and `cpu us/op` is the CPU time the benchmark
-process actually used. On an idle machine the two would be close; the truth
-for this hardware is somewhere between them. Write amplification, space
-amplification and Bloom filter rates are counts, not timings, and do not
-depend on load.
+**The machine.** These runs were made on 2026-12-24 on the Apple M5 laptop
+with nothing else running (1-minute load average 1.1 on 10 cores at the
+start of the first table and 1.5 at the start of the second; it is recorded
+in the result files). The laptop was on battery and in Low Power Mode, so
+plugged in it may be faster. Each table has two time columns: `us/op` is
+wall-clock time, which includes waiting for a CPU core and for the disk,
+and `cpu us/op` is the CPU time the benchmark process actually used. On
+this idle machine the two are within 10% of each other everywhere except
+`fillsync`, which waits for the drive. Write amplification, space amplification and Bloom
+filter rates are counts, not timings, and do not depend on load.
 
 1,000,000 entries (`docs/results/bench-1m.txt`):
 
 ```
 workload            ops   seconds    ops/sec    us/op  cpu us/op
-fillseq       1,000,000    44.986     22,229    44.99      14.93
-fillrandom    1,000,000   110.259      9,070   110.26      39.58
-overwrite     1,000,000    77.376     12,924    77.38      52.67
-readrandom    1,000,000    68.243     14,654    68.24      42.43
-readmissing   1,000,000    15.069     66,362    15.07       9.19
-readseq       1,000,000     3.284    304,485     3.28       1.72
+fillseq       1,000,000     7.858    127,259     7.86       7.76
+fillrandom    1,000,000    22.326     44,792    22.33      22.13
+overwrite     1,000,000    30.042     33,287    30.04      29.80
+readrandom    1,000,000    24.581     40,682    24.58      24.58
+readmissing   1,000,000     5.294    188,881     5.29       5.29
+readseq       1,000,000     1.018    981,885     1.02       1.02
 
 write amplification (bytes written to disk / bytes of keys+values given)
   fillseq       2.37  (tables only 1.14; 72 tables moved down without rewriting)
   fillrandom    7.04  (tables only 5.80)
   fillrandom + overwrite  8.39  (tables only 7.16)
-space amplification after overwrite: 1.57; after full compaction: 1.14 (compaction took 8.2 s)
+space amplification after overwrite: 1.57; after full compaction: 1.14 (compaction took 3.4 s)
 tree after overwrite: L0: 2 files 6.8 MB, L1: 5 files 9.3 MB, L2: 50 files 103.1 MB, L3: 31 files 62.9 MB
-reopen (recovery): 63.8 ms to replay 5,072 log records
+reopen (recovery): 11.7 ms to replay 5,072 log records
 ```
 
 200,000 entries with `--full-fsync` (`docs/results/bench-200k-fullfsync.txt`):
 
 ```
 workload            ops   seconds    ops/sec    us/op  cpu us/op
-fillseq         200,000     4.136     48,353    20.68      14.76
-fillrandom      200,000     6.223     32,139    31.11      21.15
-overwrite       200,000     7.964     25,114    39.82      29.38
-fillsync            300     1.194        251  3981.06     133.29
-readrandom      200,000     6.485     30,838    32.43      26.33
-readmissing     200,000     1.709    117,011     8.55       7.72
-readseq         200,000     0.332    602,112     1.66       1.55
+fillseq         200,000     1.623    123,196     8.12       7.57
+fillrandom      200,000     2.415     82,812    12.08      11.37
+overwrite       200,000     3.539     56,507    17.70      16.27
+fillsync            300     1.120        268  3732.27     117.42
+readrandom      200,000     3.046     65,660    15.23      15.23
+readmissing     200,000     0.908    220,347     4.54       4.54
+readseq         200,000     0.197  1,016,191     0.98       0.98
 ```
 
 What the numbers say:
 
-* **Writes without fsync-per-write** ran at 9,000 to 48,000 per second.
+* **Writes without fsync-per-write** ran at 33,000 to 127,000 per second.
   `fillrandom` gets slower as the database grows because compaction has
   more to merge: at 1,000,000 entries the engine wrote 7 bytes for every
   byte it was given. `fillseq` stays cheap (2.4) because tables that arrive
   in key order overlap nothing and are moved down without being rewritten.
 * **Durable writes cost what the disk charges.** `fillsync` with
-  `F_FULLFSYNC`, which really flushes the drive's cache, managed 251 writes
-  per second (4 ms each, almost all of it waiting for the drive). With plain
-  `fsync` the same workload reported 12,810 per second, which only shows
+  `F_FULLFSYNC`, which really flushes the drive's cache, managed 268 writes
+  per second (3.7 ms each, almost all of it waiting for the drive). With plain
+  `fsync` the same workload reported 26,470 per second, which only shows
   that macOS `fsync` does not wait for the drive. If you need to survive a
   power cut on a Mac, use `Options(full_fsync=True)`.
 * **Bloom filters work as the maths says.** A lookup for a missing key
-  touched 0.037 tables on average and is about 4.5 times faster than a
+  touched 0.037 tables on average and is about 4.6 times faster than a
   lookup that finds its key (which must read and decode a 4 KiB block).
 * **Space.** After a full compaction the files are 1.14 times the size of
   the keys and values: 14 bytes of header per entry, 10 filter bits, and
@@ -484,13 +485,13 @@ entries, 16-byte keys, 100-byte values) on a 2011 Core 2 Quad:
 
 | workload, 1,000,000 entries | LevelDB 1.1 (2011 CPU) | lsmdb wall clock | lsmdb CPU time | slower by |
 |---|---:|---:|---:|---:|
-| fillseq | 1.765 µs | 44.99 µs | 14.93 µs | 8 to 25 times |
-| fillrandom | 2.460 µs | 110.26 µs | 39.58 µs | 16 to 45 times |
-| readrandom | 16.677 µs | 68.24 µs | 42.43 µs | 2.5 to 4 times |
-| readseq | 0.476 µs | 3.28 µs | 1.72 µs | 3.6 to 7 times |
+| fillseq | 1.765 µs | 7.86 µs | 7.76 µs | 4.5 times |
+| fillrandom | 2.460 µs | 22.33 µs | 22.13 µs | 9 times |
+| readrandom | 16.677 µs | 24.58 µs | 24.58 µs | 1.5 times |
+| readseq | 0.476 µs | 1.02 µs | 1.02 µs | 2.1 times |
 
-So lsmdb is roughly **one order of magnitude slower on writes and several
-times slower on reads than a 2011 build of LevelDB, on a CPU fifteen years
+So lsmdb is roughly **4 to 9 times slower on writes and 1.5 to 2 times
+slower on reads than a 2011 build of LevelDB, on a CPU fifteen years
 newer**. Against a current RocksDB on the same laptop the gap would be
 larger still; I did not measure that. This is the cost of an interpreter
 doing per-entry work, and of a design that favours being easy to read and
@@ -513,18 +514,19 @@ is the engineering around durability, not speed.
   skip list. In CPython, `bisect.insort` shifts the list with one C
   `memmove`, while every hop of a pure-Python skip list is interpreted.
   Measured (`scripts/memtable_bench.py`, `docs/results/memtable-bench.txt`,
-  wall-clock microseconds per operation, same busy machine):
+  wall-clock microseconds per operation, same idle machine):
 
   | keys | sorted list insert | skip list insert | sorted list lookup | skip list lookup |
   |---:|---:|---:|---:|---:|
-  | 10,000 | 1.10 | 2.89 | 0.09 | 2.41 |
-  | 30,000 | 2.94 | 4.35 | 0.12 | 4.05 |
-  | 100,000 | 8.49 | 6.63 | 0.12 | 7.49 |
-  | 300,000 | 27.14 | 12.66 | 0.23 | 14.63 |
+  | 10,000 | 0.71 | 1.62 | 0.05 | 1.23 |
+  | 30,000 | 1.80 | 1.93 | 0.06 | 1.61 |
+  | 100,000 | 6.40 | 2.65 | 0.06 | 2.52 |
+  | 300,000 | 19.37 | 6.29 | 0.09 | 5.99 |
 
   A 4 MiB memtable of 100-byte values holds about 25,000 keys, where the
-  sorted list wins on inserts and is 30 times faster on lookups (a dict
-  hit). Past roughly 100,000 keys the O(n) shift loses. So this is the right
+  sorted list wins on inserts (narrowly by 30,000 keys: 1.80 against 1.93)
+  and is about 25 times faster on lookups (a dict hit). Somewhere between
+  30,000 and 100,000 keys the O(n) shift loses. So this is the right
   choice for this language and this memtable size, not a general one; with
   very small values it would be worth revisiting.
 * **MANIFEST: rewrite the whole file, atomically.** LevelDB appends small
@@ -662,7 +664,7 @@ docs/           WALKTHROUGH.md (file-by-file explanation), results/ (raw output)
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"
-.venv/bin/pytest -q                 # 193 tests, about a minute
+.venv/bin/pytest -q                 # 193 tests, about 25 seconds
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
 .venv/bin/lsmdb crashtest --seeds 1000 --workers 4
 bash scripts/reproduce.sh           # everything in docs/results, about 15 minutes

@@ -1,23 +1,23 @@
 lsmdb 0.1.0 benchmark, 2026-12-24
-machine: macOS-26.6-arm64-arm-64bit, arm, 10 CPUs, CPython 3.12.16, load average 35.88
+machine: macOS-26.6-arm64-arm-64bit, arm, 10 CPUs, CPython 3.12.16, load average 1.06
 entries: 1,000,000  key: 16 B  value: 100 B  memtable: 4096 KiB  durability call: fsync
 
 workload            ops   seconds    ops/sec    us/op  cpu us/op
-fillseq       1,000,000    44.986     22,229    44.99      14.93
-fillrandom    1,000,000   110.259      9,070   110.26      39.58
-overwrite     1,000,000    77.376     12,924    77.38      52.67
-fillsync            500     0.039     12,810    78.07      40.08
-readrandom    1,000,000    68.243     14,654    68.24      42.43
-readmissing   1,000,000    15.069     66,362    15.07       9.19
-readseq       1,000,000     3.284    304,485     3.28       1.72
+fillseq       1,000,000     7.858    127,259     7.86       7.76
+fillrandom    1,000,000    22.326     44,792    22.33      22.13
+overwrite     1,000,000    30.042     33,287    30.04      29.80
+fillsync            500     0.019     26,470    37.78      22.86
+readrandom    1,000,000    24.581     40,682    24.58      24.58
+readmissing   1,000,000     5.294    188,881     5.29       5.29
+readseq       1,000,000     1.018    981,885     1.02       1.02
 
 write amplification (bytes written to disk / bytes of keys+values given)
   fillseq       2.37  (tables only 1.14; 72 tables moved down without rewriting)
   fillrandom    7.04  (tables only 5.80)
   fillrandom + overwrite  8.39  (tables only 7.16)
-space amplification after overwrite: 1.57; after full compaction: 1.14 (compaction took 8.2 s)
+space amplification after overwrite: 1.57; after full compaction: 1.14 (compaction took 3.4 s)
 tree after overwrite: L0: 2 files 6.8 MB, L1: 5 files 9.3 MB, L2: 50 files 103.1 MB, L3: 31 files 62.9 MB
-reopen (recovery): 63.8 ms to replay 5,072 log records
+reopen (recovery): 11.7 ms to replay 5,072 log records
 
 Bloom filter inside the engine (readmissing): 36,861 false positives in 4,529,734 filter checks = 0.814%; tables read per missing get: 0.0369
 tables read per successful get: 1.024

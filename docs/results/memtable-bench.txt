@@ -1,10 +1,10 @@
 macOS-26.6-arm64-arm-64bit, CPython 3.12.16
     keys  structure     insert us  lookup us  walk us
-   10000  sorted list        1.10       0.09     0.12
-   10000  skip list          2.89       2.41     0.22
-   30000  sorted list        2.94       0.12     0.22
-   30000  skip list          4.35       4.05     0.50
-  100000  sorted list        8.49       0.12     0.30
-  100000  skip list          6.63       7.49     0.54
-  300000  sorted list       27.14       0.23     0.57
-  300000  skip list         12.66      14.63     0.75
+   10000  sorted list        0.71       0.05     0.08
+   10000  skip list          1.62       1.23     0.13
+   30000  sorted list        1.80       0.06     0.09
+   30000  skip list          1.93       1.61     0.15
+  100000  sorted list        6.40       0.06     0.09
+  100000  skip list          2.65       2.52     0.28
+  300000  sorted list       19.37       0.09     0.26
+  300000  skip list          6.29       5.99     0.45
