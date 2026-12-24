@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lsmdb"
+version = "0.1.0"
+description = "An LSM-tree key-value storage engine (WAL, memtable, SSTables, Bloom filters, leveled compaction) with a deterministic crash-recovery test harness."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Saket Kukatkar" }]
+keywords = ["lsm-tree", "storage-engine", "key-value", "database", "crash-recovery", "bloom-filter", "compaction"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database :: Database Engines/Servers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "pip-audit>=2.7", "bandit>=1.7"]
+
+[project.scripts]
+lsmdb = "lsmdb.cli:main"
+
+[tool.setuptools]
+packages = ["lsmdb"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# S603: the tests start this project's own interpreter with a fixed argv.
+"tests/*" = ["S101", "S311", "S603"]
+# Seeded pseudo-random numbers drive the test harnesses and the benchmark
+# workload. Nothing here is security sensitive.
+"lsmdb/fs.py" = ["S311"]
+"lsmdb/crashtest.py" = ["S311"]
+"lsmdb/difftest.py" = ["S311"]
+"lsmdb/bench.py" = ["S311"]
+"scripts/*" = ["S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
