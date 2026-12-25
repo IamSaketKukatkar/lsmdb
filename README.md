@@ -670,7 +670,7 @@ python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 bash scripts/reproduce.sh           # everything in docs/results, about 15 minutes
 ```
 
-CI runs the tests on Linux, macOS and Windows with Python 3.11, 3.12 and
+CI runs the tests on Linux and Windows (macOS runs were local) with Python 3.11, 3.12 and
 3.13, plus 1,000 crash scenarios and a differential run on each.
 
 ## License
